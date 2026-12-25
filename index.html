@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>码匠计算工具箱</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --brand: #0f4c5c;
+      --brand-dark: #0b3a47;
+      --accent: #e87a1e;
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --line: #dde6ea;
+      --text: #12232c;
+      --muted: #5a6d77;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .topbar {
+      background: var(--brand);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 22px;
+      border-bottom: 3px solid var(--accent);
+    }
+    .logo { width: 42px; height: 42px; border-radius: 9px; flex: none; }
+    .topbar h1 { font-size: 20px; font-weight: 600; margin: 0; }
+    .topbar p { margin: 0; font-size: 12px; color: #cfe3e8; }
+    .layout { display: flex; min-height: calc(100vh - 73px); }
+    .sidebar {
+      width: 266px;
+      flex: none;
+      background: var(--card);
+      border-right: 1px solid var(--line);
+      padding: 16px 12px 28px;
+    }
+    .search {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: inherit;
+      outline: none;
+      background: #f8fafb;
+    }
+    .search:focus { border-color: var(--brand); background: #fff; }
+    .group-title {
+      margin: 18px 8px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+    .tool-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      margin: 2px 0;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+    .tool-btn:hover { background: #f0f5f7; }
+    .tool-btn.active {
+      background: #e8f2f5;
+      border-color: #b6d4dc;
+      color: var(--brand-dark);
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      min-width: 34px;
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--brand);
+      color: #fff;
+      font-size: 11px;
+      font-family: ui-monospace, Consolas, monospace;
+      text-align: center;
+      flex: none;
+    }
+    .tool-btn.active .badge { background: var(--accent); }
+    .main { flex: 1; min-width: 0; padding: 22px; max-width: 980px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .tool-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+    .tool-head .badge { margin-top: 3px; min-width: 44px; padding: 4px 7px; font-size: 12px; }
+    .tool-head h2 { margin: 0; font-size: 19px; color: var(--brand-dark); }
+    .tool-head p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .input-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    input[type="text"] {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: inherit;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--brand); }
+    .extra-wrap { margin-top: 14px; }
+    .extra-wrap input { width: 100%; }
+    button.action {
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+    }
+    button.action:hover { background: #f0f5f7; }
+    button.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    button.primary:hover { background: var(--brand-dark); }
+    .tip {
+      margin: 14px 0 0;
+      padding: 10px 12px;
+      background: #f6f9fa;
+      border-left: 3px solid #9ec4cf;
+      border-radius: 0 6px 6px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .color-preview { display: flex; gap: 12px; margin-bottom: 16px; }
+    .swatch {
+      flex: 1;
+      min-height: 74px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .swatch strong { display: block; font-size: 13px; }
+    .swatch span { display: block; opacity: .9; font-family: ui-monospace, Consolas, monospace; }
+    h3 { margin: 0 0 12px; font-size: 15px; color: var(--brand-dark); }
+    table { width: 100%; border-collapse: collapse; }
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #edf2f4;
+      vertical-align: top;
+      word-break: break-word;
+      white-space: pre-wrap;
+    }
+    td:first-child { width: 210px; color: var(--muted); font-weight: 600; }
+    td:last-child { font-family: ui-monospace, Consolas, monospace; }
+    tr:last-child td { border-bottom: none; }
+    .error {
+      padding: 10px 12px;
+      background: #fdf1ea;
+      border: 1px solid #f3cbb4;
+      border-radius: 8px;
+      color: #9c4311;
+      margin-bottom: 10px;
+    }
+    .muted { color: var(--muted); }
+    .empty { margin: 0; color: var(--muted); }
+    .foot { text-align: center; color: var(--muted); font-size: 12px; margin: 4px 0 24px; }
+    @media (max-width: 820px) {
+      .layout { display: block; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+      .main { padding: 16px; }
+      td:first-child { width: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <img class="logo" src="icon.png" alt="" />
+    <div>
+      <h1>码匠计算工具箱</h1>
+      <p>23 个本地计算与换算工具 · 打开即用、不联网、不收集信息</p>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <input id="search" class="search" type="search" placeholder="搜索工具或关键词…" autocomplete="off" />
+      <div id="nav"></div>
+    </aside>
+    <main class="main">
+      <div class="card">
+        <div class="tool-head">
+          <span id="toolBadge" class="badge"></span>
+          <div>
+            <h2 id="toolName"></h2>
+            <p id="toolDesc"></p>
+          </div>
+        </div>
+        <div id="colorPreview" class="color-preview" hidden>
+          <div id="swatchMain" class="swatch"><strong>主色</strong><span id="swatchMainHex"></span><span id="swatchMainRgb"></span></div>
+          <div id="swatchComp" class="swatch"><strong>互补色</strong><span id="swatchCompHex"></span><span id="swatchCompRgb"></span></div>
+        </div>
+        <div>
+          <label id="inputLabel" for="value"></label>
+          <div class="input-row">
+            <input id="value" type="text" autocomplete="off" spellcheck="false" />
+            <button id="calcBtn" class="action primary">开始计算</button>
+            <button id="sampleBtn" class="action">填入示例</button>
+          </div>
+        </div>
+        <div id="extraWrap" class="extra-wrap" hidden>
+          <label id="extraLabel" for="extra"></label>
+          <input id="extra" type="text" autocomplete="off" spellcheck="false" />
+        </div>
+        <p id="tip" class="tip"></p>
+      </div>
+      <div class="card">
+        <h3>计算结果</h3>
+        <div id="error" class="error" hidden></div>
+        <table id="resultTable" hidden><tbody id="resultBody"></tbody></table>
+        <p id="empty" class="empty">点击「开始计算」查看结果。</p>
+      </div>
+      <p class="foot">全部计算在本机完成，不上传输入内容，不收集个人信息。</p>
+    </main>
+  </div>
+  <script src="calc.js"></script>
+  <script>
+    (function () {
+      var GROUPS = [
+        { key: 'net', name: '网络与地址' },
+        { key: 'num', name: '进制与数值' },
+        { key: 'text', name: '文本与编码' },
+        { key: 'hash', name: '哈希与校验' },
+        { key: 'time', name: '时间与正则' }
+      ];
+      var TOOLS = window.Calc.TOOLS;
+      var current = null;
+      var $ = function (id) { return document.getElementById(id); };
+
+      function extraOf(tool) {
+        return tool.extraSample !== undefined && tool.extraSample !== ''
+          ? tool.extraSample : (tool.extraDefault || '');
+      }
+
+      function renderNav(keyword) {
+        var kw = (keyword || '').trim().toLowerCase();
+        var nav = $('nav');
+        nav.innerHTML = '';
+        GROUPS.forEach(function (g) {
+          var items = TOOLS.filter(function (t) {
+            if (t.group !== g.key) return false;
+            if (!kw) return true;
+            var hay = [t.name, t.desc, t.badge, t.key].concat(t.keywords || []).join(' ').toLowerCase();
+            return hay.indexOf(kw) !== -1;
+          });
+          if (!items.length) return;
+          var title = document.createElement('div');
+          title.className = 'group-title';
+          title.textContent = g.name + '（' + items.length + '）';
+          nav.appendChild(title);
+          items.forEach(function (t) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tool-btn' + (current && current.key === t.key ? ' active' : '');
+            var badge = document.createElement('span');
+            badge.className = 'badge';
+            badge.textContent = t.badge;
+            var label = document.createElement('span');
+            label.textContent = t.name;
+            btn.appendChild(badge);
+            btn.appendChild(label);
+            btn.onclick = function () { selectTool(t.key); };
+            nav.appendChild(btn);
+          });
+        });
+        if (!$('nav').children.length) {
+          var none = document.createElement('p');
+          none.className = 'empty';
+          none.style.padding = '8px';
+          none.textContent = '没有匹配的工具';
+          nav.appendChild(none);
+        }
+      }
+
+      function refreshColorPreview(raw) {
+        var box = $('colorPreview');
+        if (!current || current.key !== 'color') { box.hidden = true; return; }
+        var info = null;
+        try { info = window.Calc.colorInfo(raw); } catch (e) { info = null; }
+        if (!info) { box.hidden = true; return; }
+        box.hidden = false;
+        var main = $('swatchMain'), comp = $('swatchComp');
+        main.style.background = info.hex;
+        main.style.color = info.text;
+        comp.style.background = info.complement;
+        comp.style.color = info.complementText;
+        $('swatchMainHex').textContent = info.hex;
+        $('swatchMainRgb').textContent = info.rgb;
+        $('swatchCompHex').textContent = info.complement;
+        $('swatchCompRgb').textContent = info.complementRgb;
+      }
+
+      function doCalc() {
+        if (!current) return;
+        var r;
+        try {
+          r = window.Calc.run(current.key, $('value').value, $('extra').value);
+        } catch (e) {
+          $('resultTable').hidden = true;
+          $('resultBody').innerHTML = '';
+          $('empty').hidden = true;
+          $('error').textContent = '计算出错：' + e.message;
+          $('error').hidden = false;
+          return;
+        }
+        if (!r || !r.ok) {
+          $('resultTable').hidden = true;
+          $('resultBody').innerHTML = '';
+          $('empty').hidden = true;
+          $('error').textContent = r && r.error ? r.error : '无法计算，请检查输入。';
+          $('error').hidden = false;
+          return;
+        }
+        $('error').hidden = true;
+        $('empty').hidden = true;
+        $('resultBody').innerHTML = '';
+        r.rows.forEach(function (item) {
+          var tr = document.createElement('tr');
+          var td1 = document.createElement('td');
+          var td2 = document.createElement('td');
+          td1.textContent = item.label;
+          td2.textContent = item.value;
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          $('resultBody').appendChild(tr);
+        });
+        $('resultTable').hidden = false;
+      }
+
+      function selectTool(key, skipHash) {
+        var tool = window.Calc.getTool(key);
+        if (!tool) return;
+        current = tool;
+        $('toolBadge').textContent = tool.badge;
+        $('toolName').textContent = tool.name;
+        $('toolDesc').textContent = tool.desc;
+        $('inputLabel').textContent = tool.inputLabel;
+        $('value').placeholder = tool.placeholder || '';
+        $('value').value = tool.sample || '';
+        var hasExtra = !!tool.extraLabel;
+        $('extraWrap').hidden = !hasExtra;
+        $('extraLabel').textContent = tool.extraLabel || '';
+        $('extra').placeholder = tool.extraPlaceholder || '';
+        $('extra').value = hasExtra ? extraOf(tool) : '';
+        $('tip').textContent = tool.tip || '';
+        if (!skipHash && location.hash !== '#' + tool.key) {
+          history.replaceState(null, '', '#' + tool.key);
+        }
+        renderNav($('search').value);
+        refreshColorPreview($('value').value);
+        doCalc();
+      }
+
+      $('calcBtn').onclick = doCalc;
+      $('sampleBtn').onclick = function () {
+        if (!current) return;
+        $('value').value = current.sample || '';
+        $('extra').value = current.extraLabel ? extraOf(current) : '';
+        refreshColorPreview($('value').value);
+        doCalc();
+      };
+      $('value').oninput = function () { refreshColorPreview($('value').value); };
+      $('value').onkeydown = function (e) { if (e.key === 'Enter') doCalc(); };
+      $('extra').onkeydown = function (e) { if (e.key === 'Enter') doCalc(); };
+      $('search').oninput = function () { renderNav($('search').value); };
+      function hashKey() {
+        var key = (location.hash || '').replace(/^#/, '');
+        var found = TOOLS.filter(function (t) { return t.key === key; })[0];
+        return found ? found.key : 'ip';
+      }
+      window.onhashchange = function () { selectTool(hashKey(), true); };
+
+      selectTool(hashKey(), true);
+    })();
+  </script>
+</body>
+</html>

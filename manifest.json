@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "top3616158679",
+  "name": "码匠计算工具箱",
+  "name_en": "Code Artisan Calculation Toolbox",
+  "description": "23 个本地计算与换算工具的合集：子网掩码、进制转换、Base64、颜色值、时间戳、JSON、正则等，打开即用、不联网、不收集信息。",
+  "min_platform_version": "1.0.0",
+  "runtime": {
+    "type": "node",
+    "min_version": "24.0.0",
+    "extensions": []
+  },
+  "database": null,
+  "entry": {
+    "public_dir": "",
+    "main": "server.js",
+    "router": null,
+    "health": "/__health",
+    "index": "index.html"
+  },
+  "scripts": {
+    "install": null,
+    "migrate": null,
+    "uninstall": null
+  },
+  "data": {
+    "dirs": [],
+    "schema_version": "1"
+  },
+  "startup": {
+    "auto_start": false
+  },
+  "ui": {
+    "icon": "icon.png",
+    "open_mode": "app_window",
+    "window": null
+  },
+  "author": null,
+  "license": null,
+  "homepage": null
+}

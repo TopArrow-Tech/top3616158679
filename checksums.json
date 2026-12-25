@@ -1,0 +1,26 @@
+{
+  "algo": "sha256",
+  "files": {
+    ".gitattributes": "37933f75a69b16d49565557b18bdccb38d78ba82686e46666acc5a3c08c78e7e",
+    ".gitignore": "320ddb0f3c7084693efb618525d9fd7c35dc6c660a11cfae4ad865165f77786f",
+    "AGENTS.md": "f86c68da88e5c33d6f8335e0cb8085cd5c9ec5527ca87428d32607c3d52aa043",
+    "_doc/README.md": "30a56331baa6f620ab500fe719c32302f51bf840e754d89861d3fa04327cc349",
+    "_doc/aicode/examples/README.md": "1c18bb1c6e4a40e457b23aa0db316188c35ad287b6345d1ef772d7014b3da46d",
+    "_doc/aicode/rules/git.md": "9fc275ef0393dfb33839fa164c97152abfd6b95730a8967aa051591db7dbdf36",
+    "_doc/aicode/rules/publish_check.md": "651fd97aa17cae5475e6114fd9fd3e785b7f442d8028a701f1ca1560519f4358",
+    "_doc/aicode/rules/runtime.md": "09bcb5e1ebbddfe2982436b146a813f71dad4e12b28d42f236f52ed9c83e8add",
+    "_doc/changelog/SUMMARY.md": "32179a015ada28a88f840a13f4b6fff90c97338bc4d63097d7e893b3e0425fbc",
+    "_doc/changelog/USER_UPDATES.md": "133fd925f62809c849619346a4f3d21bc0b39dd31e1e5446cf94999070005116",
+    "_doc/plan/README.md": "7a5f8e6946a819cd884f83c5ee18797544fca0d4b82f601fc3bbf5c6e2b634f7",
+    "_doc/projectinfo/overview.md": "fe7fa111f4acec5fea98ea2a7a31eb79c644869d854c3cb741494def133a5730",
+    "_doc/testcase/README.md": "e67fefd34ea17f13a6ae99396d2eac6ede9ec458973e88a09bb67d89bab9ef6d",
+    "_doc/参考资料/README.md": "894f09f0a55bd333f68fcc0ab306104f1a97579971bfb851bfe539617cddd030",
+    "_doc/输出文案/README.md": "b2e4db0f4b886963e2a29925ffe7e80cfca2da6f105201e6df96ea082ebff764",
+    "_doc/输出文案/应用介绍.md": "9e9c2b567e2e4afaa0ce18ab77aa31bf9029106c6ecd522ee2d657f6f1592ca9",
+    "calc.js": "8139830eb46c27d62da21aeebbab4b4f7c5b337c627c201a2ce4dadd150c288b",
+    "icon.png": "bdc5e28f4e6d9a29ad64cf87aea5ecb58fa3651820efc6e8c621bcaef5467629",
+    "index.html": "8f10bdc0ad53dd235d31b7c174b9a72cd5540c01c27ab229bd01720a8734d038",
+    "manifest.json": "c74d20d0047ad47c629bb5914404b86ebeb9f078a1cb6750d1a9e088cc57eb68",
+    "server.js": "000fca3deb7218c8a0d30e021b63e7dc4234cffa77d53d191e08b41d0903660c"
+  }
+}
